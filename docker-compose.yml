@@ -5,27 +5,28 @@ services:
     container_name: strapi
     ports:
       - "1337:1337"
-    environment:
-      - DATABASE_CLIENT=postgres
-      - DATABASE_HOST=db
-      - DATABASE_PORT=5432
-      - DATABASE_NAME=strapi
-      - DATABASE_USERNAME=postgres
-      - DATABASE_PASSWORD=1234
-      - NODE_ENV=production
+    env_file: 
+      - .env
     depends_on:
       - db
+    volumes:
+      - ./app:/srv/app
     restart: unless-stopped
 
   db:
-    image: postgres:15
+    image: postgres:17
     container_name: strapi-db
     environment:
       POSTGRES_USER: strapi
       POSTGRES_PASSWORD: strapi
       POSTGRES_DB: strapi
+    ports:
+      # ADDED: Expose port for DBeaver access
+      - "5433:5432"
     volumes:
       - strapi-data:/var/lib/postgresql/data
+      - ./postgres_config/postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./postgres_config/pg_hba.conf:/etc/postgresql/pg_hba.conf
     restart: unless-stopped
 
 volumes:
