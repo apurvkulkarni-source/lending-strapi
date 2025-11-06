@@ -1,6 +1,9 @@
 # Dockerfile
 FROM node:18-alpine
 
+# Install required build dependencies
+RUN apk add --no-cache python3 make g++ libc6-compat
+
 # Set working directory
 WORKDIR /app
 

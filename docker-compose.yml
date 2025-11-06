@@ -2,17 +2,28 @@ version: "3"
 services:
   strapi:
     build: .
-    container_name: strapi
+    container_name: strapi-app
     ports:
       - "1337:1337"
     environment:
+      # Database configuration
       - DATABASE_CLIENT=postgres
       - DATABASE_HOST=db
       - DATABASE_PORT=5432
       - DATABASE_NAME=strapi
       - DATABASE_USERNAME=postgres
       - DATABASE_PASSWORD=1234
+
       - NODE_ENV=production
+
+      # Strapi secrets
+      - ADMIN_JWT_SECRET=qIi3fKn3++5LV0c+xZPcFg==
+      - APP_KEYS=2PcPz/PntBGivLQiu8Ia/g==,Wd52tPdWUsPtCESbCpURtA==,51nvdT4PH9NALYT3fDZN/A==,8RfOaz8ZhcNjoWZoMPLxwQ==
+      - API_TOKEN_SALT=HGn/FS2hGQdOXgMEs17EMw==
+      - TRANSFER_TOKEN_SALT=Autple1i1xITtfZ4/QU05Q==
+      - ENCRYPTION_KEY=2/SYfgGYV9MkfFTB2Wslag==
+      - JWT_SECRET=Z5yf/Fz2Zb6wL0gh/PLgVg==
+
     depends_on:
       - db
     restart: unless-stopped
@@ -21,8 +32,8 @@ services:
     image: postgres:15
     container_name: strapi-db
     environment:
-      POSTGRES_USER: strapi
-      POSTGRES_PASSWORD: strapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
       POSTGRES_DB: strapi
     volumes:
       - strapi-data:/var/lib/postgresql/data
